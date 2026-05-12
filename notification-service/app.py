@@ -25,7 +25,7 @@ REQUEST_LATENCY = Histogram(
     ["service", "method", "endpoint"]
 )
 
-notifications = []  # ✅ store notifications
+notifications = []  
 
 
 @app.before_request
@@ -63,7 +63,7 @@ def metrics():
 def notify():
     data = request.json
 
-    notifications.append(data)  # ✅ save it
+    notifications.append(data) 
 
     print(f"🔔 Notification: {data}")
 

@@ -101,7 +101,7 @@
 
 <script>
 
-// docker ports
+
 const SUPPORT = window.API_CONFIG.SUPPORT;
 const TICKET = window.API_CONFIG.TICKET;
 const NOTIF = window.API_CONFIG.NOTIF;
@@ -110,7 +110,7 @@ const REPORT = window.API_CONFIG.REPORT;
 
 const agents = ["Jana", "John", "Alice"];
 
-// Status labels
+
 function getStatusLabel(status) {
   if (status === "open") return "🟢 Open";
   if (status === "in_progress") return "🟡 In Progress";
@@ -118,7 +118,6 @@ function getStatusLabel(status) {
   return status;
 }
 
-// Format date
 function formatDate(date) {
   if (!date) return "";
   return new Date(date).toLocaleString();
@@ -132,7 +131,7 @@ function escapeAttribute(value) {
     .replace(/>/g, "&gt;");
 }
 
-// Init
+
 async function init() {
   loadTickets();
   loadReport();
@@ -145,7 +144,6 @@ async function init() {
   }, 5000);
 }
 
-// Create ticket
 async function createTicket() {
   const title = document.getElementById("title").value;
 
@@ -162,7 +160,6 @@ async function createTicket() {
   loadReport();
 }
 
-// Load tickets
 async function loadTickets() {
   const res = await fetch(`${SUPPORT}/get-tickets`);
   const data = await res.json();
@@ -220,7 +217,6 @@ async function loadTickets() {
   });
 }
 
-// Load report
 async function loadReport() {
   try {
     const res = await fetch(`${REPORT}/report`);
@@ -245,7 +241,6 @@ async function loadReport() {
   }
 }
 
-// Load notifications
 async function loadNotifications() {
   try {
     const res = await fetch(`${NOTIF}/notifications`);
@@ -272,7 +267,6 @@ async function loadNotifications() {
   }
 }
 
-// Format notifications
 function formatNotification(n) {
   if (n.event === "ticket_created")
     return `🟢 Ticket created: ${n.title}`;
@@ -292,7 +286,6 @@ function formatNotification(n) {
   return JSON.stringify(n);
 }
 
-// Assign
 async function assign(id) {
   const agent = document.getElementById(`agent-${id}`).value;
 
@@ -306,7 +299,6 @@ async function assign(id) {
   loadReport();
 }
 
-// Close
 async function closeTicket(id) {
   await fetch(`${SUPPORT}/close/${id}`, {
     method: "PUT"
@@ -316,7 +308,6 @@ async function closeTicket(id) {
   loadReport();
 }
 
-// Delete
 async function deleteTicket(id) {
   if (!confirm("Delete this ticket?")) return;
 
@@ -328,7 +319,6 @@ async function deleteTicket(id) {
   loadReport();
 }
 
-// Respond
 async function respond(id) {
   const input = document.getElementById(`msg-${id}`);
   const message = input.value.trim();

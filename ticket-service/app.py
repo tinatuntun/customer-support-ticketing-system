@@ -68,7 +68,6 @@ def record_request_metrics(response):
 def metrics():
     return Response(generate_latest(), mimetype=CONTENT_TYPE_LATEST)
 
-# 🔁 Retry connection until DB is ready
 def get_db_connection():
     for i in range(10):
         try:
@@ -87,7 +86,6 @@ def get_db_connection():
     raise Exception("❌ Could not connect to DB")
 
 
-# 🧱 Ensure table exists (clean reusable function)
 def ensure_table(cursor):
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS tickets (
@@ -106,7 +104,6 @@ def home():
     return "Ticket Service Running"
 
 
-# 🧱 Create Ticket
 @app.route("/create", methods=["POST"])
 def create_ticket():
     data = request.json
@@ -131,7 +128,6 @@ def create_ticket():
 
     conn.commit()
 
-    # 🔔 Notification (safe)
     try:
         requests.post(
             f"{NOTIFICATION_SERVICE_URL}/notify",
@@ -149,7 +145,6 @@ def create_ticket():
     return jsonify({"message": "Ticket created"})
 
 
-# 📥 Get all tickets
 @app.route("/tickets", methods=["GET"])
 def get_tickets():
     conn = get_db_connection()
@@ -166,7 +161,6 @@ def get_tickets():
     return jsonify(results)
 
 
-# ✏️ Update ticket
 @app.route("/update/<int:ticket_id>", methods=["PUT"])
 def update_ticket(ticket_id):
     data = request.json or {}
@@ -203,7 +197,6 @@ def update_ticket(ticket_id):
     return jsonify({"message": "Ticket updated"})
 
 
-# 🗑️ Delete ticket
 @app.route("/delete/<int:ticket_id>", methods=["DELETE"])
 def delete_ticket(ticket_id):
     conn = get_db_connection()
@@ -219,7 +212,6 @@ def delete_ticket(ticket_id):
         conn.close()
         return jsonify({"error": "Ticket not found"}), 404
 
-    # 🔔 Notification (safe)
     try:
         requests.post(
             f"{NOTIFICATION_SERVICE_URL}/notify",
